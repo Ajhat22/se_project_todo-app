@@ -1,5 +1,5 @@
 class Todo {
-  constructor(data, templateSelector, handleCheck) {
+  constructor(data, templateSelector, handleCheck, handleDelete) {
     this._data = data;
     this._selectorElem = document.querySelector(templateSelector);
     this._HandleCheck = handleCheck;
@@ -25,10 +25,13 @@ class Todo {
     this._todoCheckboxEl.addEventListener("change", () => {
     this._data.completed = !this._data.completed;
     this._HandleCheck(!this._completed); 
-    this._handleDelete()});
+    this._handleDelete()
+    this._remove();
+  });
     
     this._todoDeleteBtn.addEventListener("click", this._itemRemove () => {
-      this._todoElem.remove(); });
+      this._todoElem.remove(); 
+   });
       
   }
   _generateCheckboxEl() {
@@ -40,6 +43,11 @@ class Todo {
     this._todoLabel.setAttribute("for", `todo-${this._data.id}`);
   }
 
+
+  _remove() {
+    this._element.remove();
+
+  }
   getView() {
     this._todoElem = this._selectorElem.content
       .querySelector(".todo")
